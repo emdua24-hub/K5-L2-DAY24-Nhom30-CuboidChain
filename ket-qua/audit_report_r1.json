@@ -21,6 +21,16 @@
       "so_loi": 1
     },
     {
+      "tac_gia": "Tung",
+      "ma_loi": "E5",
+      "so_loi": 3
+    },
+    {
+      "tac_gia": "Viet",
+      "ma_loi": "E2",
+      "so_loi": 2
+    },
+    {
       "tac_gia": "Viet",
       "ma_loi": "E3",
       "so_loi": 1
@@ -29,9 +39,24 @@
       "tac_gia": "Viet",
       "ma_loi": "E5",
       "so_loi": 1
+    },
+    {
+      "tac_gia": "Viet",
+      "ma_loi": "E8",
+      "so_loi": 8
     }
   ],
   "loi_con_ton_sau_k1": [
+    {
+      "k1": "Huong",
+      "ma_loi": "E2",
+      "so_loi": 5
+    },
+    {
+      "k1": "Huong",
+      "ma_loi": "E8",
+      "so_loi": 17
+    },
     {
       "k1": "Huynh",
       "ma_loi": "E2",
@@ -46,6 +71,11 @@
       "k1": "Tung",
       "ma_loi": "E2",
       "so_loi": 1
+    },
+    {
+      "k1": "Viet",
+      "ma_loi": "E5",
+      "so_loi": 3
     }
   ]
 }
