@@ -11,7 +11,8 @@ Cac sua (doi chieu point cloud: mat dat do 2 cach - vong quanh hop va ngay duoi 
   HA HOP (R-N30-04, day noi > 0,20 m):
     4223 s05f09 noi +0,31 | 4318 s05f09 noi +0,35 | 4224 s05f09 noi +0,27
     4185 s05f00 +0,24 | 4187 s05f00 +0,23 | 4184 s05f00 +0,21 | 4114 s04f15 +0,21
-  NANG HOP: 4121 s04f15 chim -0,21
+    4131 s04f15 noi +0,42 (vong quanh) / +0,23 (duoi hop)
+  NANG HOP: 4121 s04f15 chim -0,21 | 4301 s02f26 Pedestrian chim -0,26/-0,54 | 4320 s05f09 Cyclist chim -0,56/-0,70
   BAT occluded (R-N30-01): hop bi xe gan hon che >= 60% goc nhin tu LiDAR.
 """
 import argparse
@@ -34,6 +35,9 @@ FIXES = {
     4184: ("s05f00", "Car", None, {"dz": -0.21}),
     4114: ("s04f15", "Car", None, {"dz": -0.21}),
     4121: ("s04f15", "Car", None, {"dz": +0.21, "occluded": True}),
+    4131: ("s04f15", "Car", None, {"dz": -0.30, "occluded": True}),
+    4301: ("s02f26", "Pedestrian", None, {"dz": +0.45}),
+    4320: ("s05f09", "Cyclist", None, {"dz": +0.62}),
 }
 OCCLUDE = {  # id: (frame, lop) - bat occluded
     4282: ("s02f26", "Car"), 4164: ("s02f55", "Car"), 4174: ("s02f55", "Cyclist"),
