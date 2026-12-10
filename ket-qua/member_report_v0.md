@@ -1,6 +1,6 @@
 # Báo cáo điểm yếu v0 · Nhóm Nhom30
 
-Audit lead: Huynh. Nguồn: `audit_log_r1.csv` (52 dòng, 30 lỗi tìm thấy ở lượt 3), chạy `python scripts/audit_report.py ket-qua/audit_log_r1.csv --schedule ket-qua/schedule.csv --out ket-qua/audit_report_r1.json`. Số hộp tính theo snapshot `r1_L<n>_T`.
+Audit lead: Huynh. Nguồn: `audit_log_r1.csv` (50 dòng, 28 lỗi tìm thấy ở lượt 3), chạy `python scripts/audit_report.py ket-qua/audit_log_r1.csv --schedule ket-qua/schedule.csv --out ket-qua/audit_report_r1.json`. Số hộp tính theo snapshot `r1_L<n>_T`.
 
 ## Bảng 1 · Mã lỗi × tác giả
 
@@ -20,7 +20,7 @@ Theo `audit_report.py`, chỉ đếm lỗi do tác giả gây ra (`nguon_loi = T
 | Người kiểm K1 (phần việc, số hộp) | E1 | E2 | E3 | E4 | E5 | E6 | E7 | E8 | Tổng bỏ lọt | Bỏ lọt / 10 hộp | Gây thêm |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Huong (K1 L4, 86) | 0 | 5 | 0 | 0 | 0 | 0 | 0 | 17 | **22** | 2,56 | 0 |
-| Huynh (K1 L1, 123) | 0 | 3 (2*) | 0 | 1 | 0 | 0 | 0 | 0 | **4** (2 nếu bỏ dòng tranh chấp) | 0,33 (0,16) | 1 (6332: K1 đổi Bus → Car, đúng phải là Truck) |
+| Huynh (K1 L1, 123) | 0 | 1 | 0 | 1 | 0 | 0 | 0 | 0 | **2** | 0,16 | 1 (6332: K1 đổi Bus → Car, đúng phải là Truck) |
 | Viet (K1 L3, 59) | 0 | 0 | 0 | 0 | 3 | 0 | 0 | 0 | **3** | 0,51 | 1* (yaw 4693) |
 | Tung (K1 L2, 81) | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | **1** | 0,12 | 0 |
 
@@ -30,9 +30,9 @@ Kiểm bằng point cloud (mặt đất đo hai cách: vòng quanh hộp và nga
 
 | Dòng | Sửa đã làm | Kết quả kiểm | Đề nghị |
 | --- | --- | --- | --- |
-| L1 6264 E2 (K2 Tung) | hạ 0,44 m | Dưới xe không có điểm nào thấp hơn −0,94 m; sau khi hạ, đáy **chìm 0,74 m**, điểm trong hộp 73 → 61 | Trả z về −0,4457, rút dòng |
-| L1 6272 E2 (K2 Tung) | hạ 0,62 m | Đáy **chìm 0,60 m**, điểm trong hộp 68 → 59 | Trả z về −0,5859, rút dòng |
-| L3 4693 E1 (K1 Viet) | xoay yaw 4,755 → 6,239 | Hộp chứa 2578 điểm → **còn 10 điểm** | Trả yaw về 4,755, rút dòng |
+| L1 6264 E2 (K2 Tung) | hạ 0,44 m | Dưới xe không có điểm nào thấp hơn −0,94 m; sau khi hạ, đáy **chìm 0,74 m**, điểm trong hộp 73 → 61 | **Đã xử lý** (47d470c): trả z về −0,4457, rút dòng |
+| L1 6272 E2 (K2 Tung) | hạ 0,62 m | Đáy **chìm 0,60 m**, điểm trong hộp 68 → 59 | **Đã xử lý** (47d470c): trả z về −0,5859, rút dòng |
+| L3 4693 E1 (K1 Viet) | xoay yaw 4,755 → 6,239 | Hộp chứa 2578 điểm → **còn 10 điểm** | **Một phần** (2ccd1e5): `r1_L3_K1` đã trả yaw 4,7555, nhưng `r1_L3_K2` vẫn 6,239 và dòng audit E1 chưa rút |
 
 Cả ba ca có chung nguyên nhân: sửa theo cờ của `checks.py` mà không mở point cloud xác minh. Cờ R_DAY chỉ đo mặt đất ở vòng quanh hộp, nên báo nhầm khi bên cạnh vật có vùng đất thấp hơn. Ở K2 L2, Viet cũng đề xuất hạ 4 hộp và xoay 1 hộp theo cùng cách; nhóm kiểm lại trước khi ghi nên đã rút, chỉ giữ 8984.
 
@@ -43,7 +43,7 @@ Chỉ số đề xuất theo số liệu vòng 1; mỗi người xác nhận ho�
 | Thành viên | Điểm yếu (có số) | Hành động đo được ở vòng 2 | Chỉ số kiểm tra |
 | --- | --- | --- | --- |
 | Huong | Là K1 L4, bỏ lọt 22 lỗi K2 mới bắt: 17 cờ `occluded` (E8) và 5 đáy lệch > 0,30 m (E2) | Ở lượt kiểm, với mỗi frame: xét xe bị xe gần hơn che để bật `occluded`, và kiểm đáy ở view Side | Bỏ lọt sau lượt K1 / 10 hộp: vòng 1 = 22/86 = 2,56 → mục tiêu ≤ 1,00 (vòng 2: K1 L3) |
-| Huynh | Bỏ lọt 2 lỗi K2 mới bắt (6279 E2, 6332 E4) và gây thêm 1 (đổi 6332 sang Car khi xe dài 5,96 m, cao 2,77 m vượt ngưỡng Car) | Trước khi đổi lớp, so kích thước với ngưỡng R-N30-05; quét đáy mọi hộp bằng hai cách đo mặt đất trước khi chuyền | Lỗi bỏ lọt sau lượt K1 của Huynh (bảng 2, đã bỏ dòng tranh chấp) / 10 hộp: vòng 1 = 2/123 = 0,16 → mục tiêu ≤ 0,10 (vòng 2: K1 L4) |
+| Huynh | Bỏ lọt 2 lỗi K2 mới bắt (6279 E2, 6332 E4) và gây thêm 1 (đổi 6332 sang Car khi xe dài 5,96 m, cao 2,77 m vượt ngưỡng Car) | Trước khi đổi lớp, so kích thước với ngưỡng R-N30-05; quét đáy mọi hộp bằng hai cách đo mặt đất trước khi chuyền | Lỗi bỏ lọt sau lượt K1 của Huynh (bảng 2) / 10 hộp: vòng 1 = 2/123 = 0,16 → mục tiêu ≤ 0,10 (vòng 2: K1 L4) |
 | Tung | Sửa theo cờ R_DAY mà không xác minh: 2/4 sửa ở K2 L1 làm hộp chìm 0,60–0,74 m | Mọi sửa đáy phải đối chiếu mặt đất ngay dưới hộp và đếm điểm trong hộp trước/sau | Sửa sai / tổng sửa: vòng 1 = 2/4 → mục tiêu 0 |
 | Viet | Là tác giả L4: 8/12 lỗi tác giả là E8 (`occluded` để 0 khi xe bị che); khi kiểm, 6/10 sửa đề xuất làm hộp sai thêm (yaw 4693, 5 đề xuất K2 L2) | Bật `occluded` theo R-N30-01 khi vẽ; kiểm số điểm trong hộp trước/sau mỗi sửa | Lỗi tác giả / 10 hộp: vòng 1 = 12/86 = 1,40 → mục tiêu ≤ 0,60 |
 
