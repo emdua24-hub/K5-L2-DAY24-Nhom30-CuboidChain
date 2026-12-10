@@ -1,0 +1,98 @@
+{
+  "snapshot_da_chay": [
+    "r1_L1_K1.csv",
+    "r1_L1_T.csv",
+    "r1_L2_K1.csv",
+    "r1_L2_T.csv",
+    "r1_L3_K1.csv",
+    "r1_L3_T.csv",
+    "r1_L4_K1.csv",
+    "r1_L4_T.csv"
+  ],
+  "audit_so_duoc": 25,
+  "audit_ngoai_mau": {
+    "E5": 2
+  },
+  "co": 75,
+  "khop": 16,
+  "recall": 0.64,
+  "precision_toi_thieu": 0.213,
+  "theo_ma_loi": {
+    "E1": {
+      "audit": 1,
+      "co": 7,
+      "khop": 1,
+      "recall": 1.0,
+      "precision_toi_thieu": 0.143
+    },
+    "E2": {
+      "audit": 13,
+      "co": 46,
+      "khop": 9,
+      "recall": 0.692,
+      "precision_toi_thieu": 0.196
+    },
+    "E3": {
+      "audit": 4,
+      "co": 12,
+      "khop": 3,
+      "recall": 0.75,
+      "precision_toi_thieu": 0.25
+    },
+    "E4": {
+      "audit": 3,
+      "co": 8,
+      "khop": 3,
+      "recall": 1.0,
+      "precision_toi_thieu": 0.375
+    },
+    "E6": {
+      "audit": 3,
+      "co": 0,
+      "khop": 0,
+      "recall": 0.0,
+      "precision_toi_thieu": null
+    },
+    "E7": {
+      "audit": 0,
+      "co": 2,
+      "khop": 0,
+      "recall": null,
+      "precision_toi_thieu": 0.0
+    },
+    "E8": {
+      "audit": 1,
+      "co": 0,
+      "khop": 0,
+      "recall": 0.0,
+      "precision_toi_thieu": null
+    }
+  },
+  "theo_luat": {
+    "R_CENTER": {
+      "co": 2,
+      "khop": 0,
+      "precision_toi_thieu": 0.0
+    },
+    "R_CLASS_BOUNDARY": {
+      "co": 8,
+      "khop": 3,
+      "precision_toi_thieu": 0.375
+    },
+    "R_DAY": {
+      "co": 46,
+      "khop": 9,
+      "precision_toi_thieu": 0.196
+    },
+    "R_SIZE": {
+      "co": 12,
+      "khop": 3,
+      "precision_toi_thieu": 0.25
+    },
+    "R_YAW_PCA": {
+      "co": 7,
+      "khop": 1,
+      "precision_toi_thieu": 0.143
+    }
+  }
+}

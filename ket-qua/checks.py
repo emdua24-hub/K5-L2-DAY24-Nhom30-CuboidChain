@@ -146,18 +146,23 @@ def rule_pts(box, ctx):
 
 
 def rule_center(box, ctx):
-    """[R-N30-06] Flag E7 when point-cloud centroid shifts far from box center."""
+    """[R-N30-06] Flag E7 when point-cloud midpoint shifts far from box center."""
     pts = ctx.points_in_box(box)
-    if len(pts) < 5:
+    if len(pts) < 10:
         return []
     dx = pts[:, 0] - box["x"]
     dy = pts[:, 1] - box["y"]
     c, s = math.cos(box["yaw"]), math.sin(box["yaw"])
-    u_mean = abs(float(np.mean(c * dx + s * dy)))
-    v_mean = abs(float(np.mean(-s * dx + c * dy)))
-    u_limit = max(0.30, box["l"] * 0.30)
-    v_limit = max(0.30, box["w"] * 0.30)
-    return ["E7"] if (u_mean > u_limit or v_mean > v_limit) else []
+    u = c * dx + s * dy
+    v = -s * dx + c * dy
+    u_mid = abs(0.5 * float(np.min(u) + np.max(u)))
+    v_mid = abs(0.5 * float(np.min(v) + np.max(v)))
+    u_span = float(np.max(u) - np.min(u))
+    v_span = float(np.max(v) - np.min(v))
+    # Only flag when points are clustered tightly off-center (avoid normal single-face LiDAR hits)
+    u_shifted = u_mid > max(0.35, box["l"] * 0.38) and u_span < box["l"] * 0.35
+    v_shifted = v_mid > max(0.35, box["w"] * 0.38) and v_span < box["w"] * 0.35
+    return ["E7"] if (u_shifted or v_shifted) else []
 
 
 def rule_class_boundary(box, ctx):
@@ -191,12 +196,12 @@ def rule_yaw_pca(box, ctx):
     if box["cls"] not in {"Car", "Truck", "Bus"}:
         return []
     pts = ctx.points_in_box(box)
-    if len(pts) < 20:
+    if len(pts) < 30:
         return []
     xy = pts[:, :2] - np.mean(pts[:, :2], axis=0)
     cov = (xy.T @ xy) / len(xy)
     eigvals, eigvecs = np.linalg.eigh(cov)
-    if eigvals[0] <= 1e-6 or (eigvals[1] / eigvals[0]) < 4.0:
+    if eigvals[0] <= 1e-6 or (eigvals[1] / eigvals[0]) < 5.0:
         return []
     major = eigvecs[:, 1]
     pca_yaw = math.atan2(float(major[1]), float(major[0]))
