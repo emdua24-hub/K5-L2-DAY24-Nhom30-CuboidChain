@@ -11,3 +11,5 @@ round,lat,frame,box_id,class,tac_gia,nguoi_kiem,luot,ma_loi,muc,da_sua,nguon_loi
 2,L4,s05f09,4229,Car,Viet,Huong,3,E8,nhe,co,T,"[R-N30-01] Xe sau hai xe gan hon, che 56%, cam09; bat occluded. Xac minh: point cloud + anh camera (AI ho tro cat anh)",khong
 2,L4,s05f09,4318,Car,Viet,Huong,3,E8,nhe,co,T,"[R-N30-01] Xe van do sau xe bac, che 52%, cam03; bat occluded. Xac minh: point cloud + anh camera (AI ho tro cat anh)",khong
 2,L4,s02f26,4311,Pedestrian,Viet,Huong,3,E6,chinh,co,T,"[R-N30-02] Hop o nha cho xe buyt, cam08 khong thay nguoi (chi co bang ghe, xe day); xoa hop. Xac minh: point cloud + anh camera (AI ho tro cat anh)",co
+2,L1,s02f08,6229,Car,Huong,Huynh,3,E8,nhe,co,PL,"[R-N30-01] Xe 82 diem cach 35,5 m, bi xe buyt 6314 gan hon che ~31% goc nhin tu LiDAR; bat occluded. Xac minh: point cloud + anh camera (AI ho tro tinh goc che); ap bang script, tac gia chay tren may minh.",khong
+2,L1,s03f22,6288,Cyclist,Huong,Huynh,3,E3,chinh,co,T,"[R-N30-06] Dai 1,12 m < 1,6 m (Bang 4.3 Cyclist 1,6-3,5 m); noi l = 1,80 m, giu tam (LiDAR 71 -> 76 diem trong hop). Xac minh: point cloud + anh camera (AI ho tro do); ap bang script, tac gia chay tren may minh.",co
