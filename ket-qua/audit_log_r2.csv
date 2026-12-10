@@ -1,0 +1,13 @@
+round,lat,frame,box_id,class,tac_gia,nguoi_kiem,luot,ma_loi,muc,da_sua,nguon_loi,ghi_chu,co_bi_script_co
+2,L3,s04f26,4646,Car,Tung,Huong,2,E8,nhe,co,T,"[R-N30-01] Xe sau nguoi di xe may, hop gan hon che 88% goc nhin, cam09; bat occluded. Xac minh: point cloud + anh camera (AI ho tro cat anh)",khong
+2,L3,s04f26,4710,Car,Tung,Huong,2,E8,nhe,co,T,"[R-N30-01] Xe sau xe bac va dai phan cach, che 100%, cam06; bat occluded. Xac minh: point cloud + anh camera (AI ho tro cat anh)",khong
+2,L3,s04f27,4659,Car,Tung,Huong,2,E8,nhe,co,T,"[R-N30-01] Xe sau nguoi di xe may, che 58%, cam09; bat occluded. Xac minh: point cloud + anh camera (AI ho tro cat anh)",khong
+2,L4,s02f26,4287,Car,Viet,Huong,3,E8,nhe,co,T,"[R-N30-01] Xe sau xe trang gan hon, che 36%, cam09; bat occluded. Xac minh: point cloud + anh camera (AI ho tro cat anh)",co
+2,L4,s02f55,4139,Car,Viet,Huong,3,E8,nhe,co,T,"[R-N30-01] Xe sau SUV trang, che 34%, cam03; bat occluded. Xac minh: point cloud + anh camera (AI ho tro cat anh)",khong
+2,L4,s03f54,4243,Car,Viet,Huong,3,E8,nhe,co,T,"[R-N30-01] Xe trang sau Mercedes ben trai, che 27%, cam03; bat occluded. Xac minh: point cloud + anh camera (AI ho tro cat anh)",khong
+2,L4,s04f15,4119,Car,Viet,Huong,3,E8,nhe,co,T,"[R-N30-01] Xe van sau nguoi di xe may, che 37%, cam09; bat occluded. Xac minh: point cloud + anh camera (AI ho tro cat anh)",khong
+2,L4,s05f00,4188,Car,Viet,Huong,3,E8,nhe,co,T,"[R-N30-01] Xe sau xe tai, che 44%, cam09; bat occluded. Xac minh: point cloud + anh camera (AI ho tro cat anh)",khong
+2,L4,s05f09,4221,Car,Viet,Huong,3,E8,nhe,co,T,"[R-N30-01] Xe sau xe ben trai, che 20%, cam09; bat occluded. Xac minh: point cloud + anh camera (AI ho tro cat anh)",khong
+2,L4,s05f09,4229,Car,Viet,Huong,3,E8,nhe,co,T,"[R-N30-01] Xe sau hai xe gan hon, che 56%, cam09; bat occluded. Xac minh: point cloud + anh camera (AI ho tro cat anh)",khong
+2,L4,s05f09,4318,Car,Viet,Huong,3,E8,nhe,co,T,"[R-N30-01] Xe van do sau xe bac, che 52%, cam03; bat occluded. Xac minh: point cloud + anh camera (AI ho tro cat anh)",khong
+2,L4,s02f26,4311,Pedestrian,Viet,Huong,3,E6,chinh,co,T,"[R-N30-02] Hop o nha cho xe buyt, cam08 khong thay nguoi (chi co bang ghe, xe day); xoa hop. Xac minh: point cloud + anh camera (AI ho tro cat anh)",co
