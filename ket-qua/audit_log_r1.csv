@@ -26,3 +26,6 @@ round,lat,frame,box_id,class,tac_gia,nguoi_kiem,luot,ma_loi,muc,da_sua,nguon_loi
 1,L1,s03f22,6279,Car,Huong,Tung,3,E2,chinh,co,PL,"[R-N30-04] Day hop noi +0,35 m so voi mat duong LiDAR (ground -2,06 m, day -1,71 m); K2 ha ca hop z tu -0,93 xuong -1,28 m"
 1,L1,s03f22,6332,Car,Huong,Tung,3,E4,chinh,co,T,"[R-N30-05] Xe van trang dai 5,96 m > 5,3 m va cao 2,77 m > 2,1 m (K1 da doi Bus -> Car); K2 doi Car -> Truck theo dung nguong R-N30-05"
 1,L2,s02f24,8984,Car,Huynh,Viet,3,E2,nhe,co,PL,"[R-N30-04] Day hop lech mat dat (K1 bo sot), K2 da sua z = -0.94"
+1,L3,s04f26,,Car,Tung,Huong,3,E5,nang,co,T,"[R-N30-02] Xe bac cach 16,6 m, 93 diem (bi xe 4639 che mot phan), cam06 thay ro. Tac gia xoa hop pre-label 4647, K1 bo sot. K2 them lai. Xac minh: point cloud + anh camera (AI ho tro cat anh)"
+1,L3,s04f26,,Car,Tung,Huong,3,E5,chinh,co,T,"[R-N30-02] Xe cach 45,8 m o vach qua duong, 118 diem, cam09 thay ro. Tac gia xoa hop pre-label 4648, K1 bo sot. K2 them lai. Xac minh: point cloud + anh camera (AI ho tro cat anh)"
+1,L3,s04f26,,Car,Tung,Huong,3,E5,chinh,co,T,"[R-N30-02] Xe cach 40,4 m sau dai phan cach tren duong cao, 68 diem, cam05. Tac gia xoa hop pre-label 4649, K1 bo sot. K2 them lai. Xac minh: point cloud + anh camera (AI ho tro cat anh)"
