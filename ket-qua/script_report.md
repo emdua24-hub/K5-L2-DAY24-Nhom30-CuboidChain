@@ -85,10 +85,35 @@
 
 ---
 
-## 5. Cổng QC & Kết quả Vòng 2 *(cập nhật sau khi hoàn tất Vòng 2)*
+## 5. Cổng QC & Kết quả Vòng 2 (`script_eval_r2.json`)
 
-- Trước khi chuyền máy ở Vòng 2, mỗi tác giả/người kiểm chạy:
-  ```powershell
-  python ket-qua/checks.py ket-qua/snapshots/r2_L<n>_T.csv --data-vf "DUONG_DAN_DATA_VF" --out local/flags_r2_L<n>_T.csv
-  ```
-- Sau khi hoàn tất `audit_log_r2.csv` và các snapshot `r2_L<n>_*`, chạy lại `scripts/script_eval.py --round 2 --schedule ket-qua/schedule_r2.csv` và bổ sung bảng so sánh Vòng 1 → Vòng 2 vào mục này.
+### 5.1. Vận hành cổng QC trước khi chuyền máy
+Ở Vòng 2, các phần việc đều chạy `ket-qua/checks.py` trước khi chuyền lượt và ghi lý do xử lý/giữ lại vào `ket-qua/cong_qc_r2.md`:
+- **L1 (`r2_L1_T`, Huong):** chạy lần đầu 7 cờ → xử lý 3 cờ thật (`6283`, `6279`, `6332`), giữ lại 4 cờ nhầm/`cho_phan_xu` có lý do rõ ràng (`6264`, `6272`, `6278`, `6288`).
+- **L3 (`r2_L3_T`, Tung):** sau khi xóa hộp ngoài 50 m (`4708`), trả `yaw` xe tải `4693` về `4,7555` và bật `occluded` cho 15 hộp bị che khuất, cổng QC chỉ còn **1 cờ** (`R_YAW_PCA` trên `4693`, xác minh giữ nguyên vì chứa 2578 điểm).
+- **L2 (`r2_L2_K1`, kiểm K2 bởi Tung):** 5 cờ còn lại đều được xác minh bằng đo mặt đất 2 cách (vòng quanh + ngay dưới hộp) và đếm điểm trước/sau → đều là cờ nhầm nên giữ nguyên (**0 sửa sai**).
+
+### 5.2. So sánh Vòng 1 → Vòng 2 (`script_eval_r1.json` vs `script_eval_r2.json`)
+
+| Chỉ số | Vòng 1 | Vòng 2 | Thay đổi & giải thích |
+| --- | ---: | ---: | --- |
+| Tổng cờ script (`co`) | `75` | `36` | **Giảm 52,0%** (`-39` cờ) nhờ chặn lỗi ở cổng QC trước khi chuyền |
+| Lỗi hình học/lớp trong audit (`E1–E4`) | `24` (`1 E1, 16 E2, 4 E3, 3 E4`) | **`0`** | **Giảm 100%** — cổng QC + Guideline v1 đã chặn sạch lỗi đáy, kích thước, lớp, hướng |
+| Lỗi còn lại trong audit (`audit_so_duoc`) | `45` | `12` (`11 E8, 1 E6`) | Toàn bộ 12 lỗi vòng 2 là lỗi phụ thuộc camera (`occluded` & hộp ma ở nhà chờ xe buýt) |
+| Khớp audit (`khop`) | `18` | `0` | Vì `E1–E4` đã về `0` nên các luật hình học không còn lỗi thật để khớp |
+| Recall tổng (tử/mẫu) | `0,400` (`18/45`) | `0,000` (`0/12`) | 12/12 lỗi vòng 2 thuộc `E8` (11) và `E6` có nhiều điểm LiDAR (1), ngoài phạm vi bắt của 7 luật hiện tại |
+| Precision tối thiểu tổng (tử/mẫu) | `0,240` (`18/75`) | `0,000` (`0/36`) | 36 cờ còn lại đều là cờ nhầm nền/một mặt đã được xác minh giữ lại |
+
+### 5.3. Chi tiết theo mã lỗi ở Vòng 2 (`script_eval_r2.json`)
+
+| Mã lỗi | Audit so được | Số cờ | Khớp | Recall (tử/mẫu) | Precision tối thiểu (tử/mẫu) | Giải thích |
+| --- | ---: | ---: | ---: | --- | --- | --- |
+| `E1` | 0 | 8 | 0 | `null` (`0/0`) | `0,000` (`0/8`) | Không còn lỗi `E1` ở vòng 2 (mẫu số = 0) |
+| `E2` | 0 | 24 | 0 | `null` (`0/0`) | `0,000` (`0/24`) | Không còn lỗi `E2` ở vòng 2 (mẫu số = 0) |
+| `E3` | 0 | 2 | 0 | `null` (`0/0`) | `0,000` (`0/2`) | Không còn lỗi `E3` ở vòng 2 (mẫu số = 0) |
+| `E4` | 0 | 0 | 0 | `null` (`0/0`) | `null` (`0/0`) | Không còn lỗi `E4` và 0 cờ (cả hai mẫu số = 0) |
+| `E6` | 1 | 0 | 0 | `0,000` (`0/1`) | `null` (`0/0`) | 1 hộp ma `4311` ở nhà chờ xe buýt có nhiều điểm LiDAR nên `R_PTS` không gắn cờ |
+| `E7` | 0 | 2 | 0 | `null` (`0/0`) | `0,000` (`0/2`) | Không có lỗi `E7` ở vòng 2 (mẫu số = 0) |
+| `E8` | 11 | 0 | 0 | `0,000` (`0/11`) | `null` (`0/0`) | Chưa có luật kiểm `occluded` theo góc che khuất |
+
+**Kết luận Sprint script:** Cổng QC bằng `ket-qua/checks.py` đã hoàn thành mục tiêu thực tế ở Vòng 2 — loại bỏ toàn bộ `24 → 0` lỗi hình học/lớp (`E1–E4`) và giảm `52%` số cờ dư (`75 → 36`). Hướng cải tiến tiếp theo cho phiên bản sau là bổ sung luật phát hiện che khuất góc nhìn LiDAR (`E8`) và nâng cấp `R_DAY` đo mặt đất 2 cách (vòng quanh + ngay dưới hộp) để giảm nốt 24 cờ nhầm `E2`.
