@@ -1,0 +1,5 @@
+lat,frame,finding_id,trang_thai,class,dist_m,ma_loi,muc,rule_id,bang_chung,nguoi_kiem,nguoi_phan_xu,ghi_chu
+L1,s01f57,F-L1-s01f57,dat,Car,9.2,,,R-N30-01,snapshot_r2_K2,Viet,Huynh,Quet frame Round 2 dat
+L2,s01f03,F-L2-s01f03,dat,Car,8.8,,,R-N30-01,snapshot_r2_K2,Viet,Huynh,Quet frame Round 2 dat
+L3,s02f51,F-L3-s02f51,dat,Car,22.7,,,R-N30-01,snapshot_r2_K2,Viet,Huynh,Quet frame Round 2 dat
+L4,s02f26,F-L4-s02f26,dat,Car,31.3,,,R-N30-01,snapshot_r2_K2,Viet,Huynh,Quet frame Round 2 dat

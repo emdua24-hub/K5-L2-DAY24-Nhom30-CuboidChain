@@ -1,0 +1,21 @@
+qc_id,lat,frame,box_id,class,dist_m,dung_sai,ma_loi,muc,rule_id,ambiguous_pending,ghi_chu
+QC5-001,L1,s01f57,6206,Car,9.2,dat,,,R-N30-01,khong,Kiem tra mau cuboid Round 2 K2 dat chuan
+QC5-002,L1,s01f57,6207,Car,9.8,dat,,,R-N30-01,khong,Kiem tra mau cuboid Round 2 K2 dat chuan
+QC5-003,L1,s01f57,6208,Car,16.2,dat,,,R-N30-01,khong,Kiem tra mau cuboid Round 2 K2 dat chuan
+QC5-004,L1,s01f57,6209,Car,13.0,dat,,,R-N30-01,khong,Kiem tra mau cuboid Round 2 K2 dat chuan
+QC5-005,L1,s01f57,6210,Car,3.5,dat,,,R-N30-01,khong,Kiem tra mau cuboid Round 2 K2 dat chuan
+QC5-006,L2,s01f03,8933,Car,8.8,dat,,,R-N30-01,khong,Kiem tra mau cuboid Round 2 K2 dat chuan
+QC5-007,L2,s01f03,8934,Car,35.7,dat,,,R-N30-01,khong,Kiem tra mau cuboid Round 2 K2 dat chuan
+QC5-008,L2,s01f03,8935,Car,15.2,dat,,,R-N30-01,khong,Kiem tra mau cuboid Round 2 K2 dat chuan
+QC5-009,L2,s01f03,8936,Car,32.0,dat,,,R-N30-01,khong,Kiem tra mau cuboid Round 2 K2 dat chuan
+QC5-010,L2,s01f03,8937,Car,7.9,dat,,,R-N30-01,khong,Kiem tra mau cuboid Round 2 K2 dat chuan
+QC5-011,L3,s02f51,4623,Car,22.7,dat,,,R-N30-01,khong,Kiem tra mau cuboid Round 2 K2 dat chuan
+QC5-012,L3,s02f51,4624,Car,12.4,dat,,,R-N30-01,khong,Kiem tra mau cuboid Round 2 K2 dat chuan
+QC5-013,L3,s02f51,4625,Car,11.2,dat,,,R-N30-01,khong,Kiem tra mau cuboid Round 2 K2 dat chuan
+QC5-014,L3,s02f51,4626,Car,27.2,dat,,,R-N30-01,khong,Kiem tra mau cuboid Round 2 K2 dat chuan
+QC5-015,L3,s02f51,4627,Car,40.4,dat,,,R-N30-01,khong,Kiem tra mau cuboid Round 2 K2 dat chuan
+QC5-016,L4,s02f26,4275,Car,31.3,dat,,,R-N30-01,khong,Kiem tra mau cuboid Round 2 K2 dat chuan
+QC5-017,L4,s02f26,4276,Car,4.8,dat,,,R-N30-01,khong,Kiem tra mau cuboid Round 2 K2 dat chuan
+QC5-018,L4,s02f26,4277,Car,21.2,dat,,,R-N30-01,khong,Kiem tra mau cuboid Round 2 K2 dat chuan
+QC5-019,L4,s02f26,4278,Car,27.1,dat,,,R-N30-01,khong,Kiem tra mau cuboid Round 2 K2 dat chuan
+QC5-020,L4,s02f26,4279,Car,17.2,dat,,,R-N30-01,khong,Kiem tra mau cuboid Round 2 K2 dat chuan
