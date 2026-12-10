@@ -3,7 +3,6 @@ round,lat,frame,box_id,class,tac_gia,nguoi_kiem,luot,ma_loi,muc,da_sua,nguon_loi
 1,L3,s02f51,4625,Car,Tung,Viet,2,E2,chinh,co,PL,"[R-N30-04] Day hop lo lung so voi mat duong, K1 ha ca hop z tu -0.962 xuong -1.2323 (-0.27m)"
 1,L3,s04f26,4643,Car,Tung,Viet,2,E2,chinh,co,PL,"[R-N30-04] Day hop lo lung > 0.30m, K1 ha ca hop z tu -0.4343 xuong -0.7717 (-0.34m)"
 1,L3,s04f32,4669,Car,Tung,Viet,2,E2,chinh,co,PL,"[R-N30-04] Day hop lo lung ~0.30m, K1 ha ca hop z tu -0.642 xuong -0.9441 (-0.30m)"
-1,L3,s05f01,4693,Truck,Tung,Viet,2,E1,chinh,co,T,"[R-N30-03] Huong dau xe lech ~85 do, K1 xoay yaw tu 4.7555 sang 6.2390 rad"
 1,L4,s05f09,,Car,Viet,Huong,2,E5,nang,co,T,"[R-N30-02] Xe do cach 26,3 m, 131 diem, thay ro tren cam09 giua hai xe da co hop; tac gia xoa hop pre-label 4237. K1 them lai hop (id moi sau khi ap). Xac minh: point cloud + anh camera (AI ho tro cat anh)"
 1,L4,s05f09,4317,Truck,Viet,Huong,2,E3,chinh,co,T,"[R-N30-06] Rong 3,43 m > 2,6 m + 15% (Bang 4.3), cam09 thay hop rong hon thung xe; sua w = 2,55 m"
 1,L4,s05f00,4189,Car,Viet,Huong,2,E8,nhe,co,PL,"[R-N30-01] Xe sau hang rao cay, cam05 chi thay phan noc; bat occluded"
