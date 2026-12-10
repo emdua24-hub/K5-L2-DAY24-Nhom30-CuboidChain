@@ -1,3 +1,6 @@
 round,lat,frame,box_id,class,tac_gia,nguoi_kiem,luot,ma_loi,muc,da_sua,nguon_loi,ghi_chu
 1,L3,s04f32,4707,Cyclist,Tung,Viet,2,E5,nang,co,PL,"[R-N30-02] Thieu Cyclist cach 6.0m trong 30m (pre-label PointPillars bo sot), K1 da them hop"
 1,L3,s04f32,4709,Car,Tung,Huong,3,E5,chinh,co,PL,"[R-N30-02] Thieu Car cach 49.0m trong 50m (pre-label bo sot, K1 bo sot), K2 da them hop"
+1,L4,s05f09,,Car,Viet,Huong,2,E5,nang,co,T,"[R-N30-02] Xe do cach 26,3 m, 131 diem, thay ro tren cam09 giua hai xe da co hop; tac gia xoa hop pre-label 4237. K1 them lai hop (id moi sau khi ap). Xac minh: point cloud + anh camera (AI ho tro cat anh)"
+1,L4,s05f09,4317,Truck,Viet,Huong,2,E3,chinh,co,T,"[R-N30-06] Rong 3,43 m > 2,6 m + 15% (Bang 4.3), cam09 thay hop rong hon thung xe; sua w = 2,55 m"
+1,L4,s05f00,4189,Car,Viet,Huong,2,E8,nhe,co,PL,"[R-N30-01] Xe sau hang rao cay, cam05 chi thay phan noc; bat occluded"
